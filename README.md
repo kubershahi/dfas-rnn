@@ -11,6 +11,8 @@
 
 Can a neural network learn a DFA just by looking at labelled words? This repository is a from-scratch NumPy implementation of the recurrent neural network proposed in [*Neural Network for Synthesizing Deterministic Finite Automata*](https://www.sciencedirect.com/science/article/pii/S1877050917323724) (Grachev, Lobanov, Smetannikov, Filchenkov, 2017). Given a list of `(word, accepted?)` pairs for a regular language, the network learns a transition tensor and an accepting-state vector, from which an explicit DFA is read off. We reproduce the paper's architecture and training procedure, build nine test languages, and examine where the method succeeds and where vanishing gradients make it break down.
 
+**Result:** the network recovers the exact DFA for 6 of the 9 test languages (up to 5 states and 3 characters); larger automata (8–9 states, or a 5-character alphabet) don't converge.
+
 ## Deliverables
 
 | Artifact | Description |
